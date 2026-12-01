@@ -68,29 +68,24 @@ process FEATURES_CONVERT_TO_JSON {
     script:
         def subcommand = ''
         def repeatmasker_consensus_lib_arg = ''
-        if (analysis_logic_name) {
-            def repeatmasker_analyses = ['repeatmask_repbase', 'repeatmask_customlib']
-            if (repeatmasker_analyses.contains(analysis_logic_name)) {
-                if (repeatmasker_consensus_lib == null || repeatmasker_consensus_lib.name == 'NO_FILE') {
-                    throw new IllegalArgumentException(
-                        "RepeatMasker consensus library is required for analysis logic name '${analysis_logic_name}'"
-                    )
-                }
-                repeatmasker_consensus_lib_arg = "--consensus-lib ${repeatmasker_consensus_lib}"
+        if (analysis_logic_name == 'trf') {
+            subcommand = 'trf'
+        } else if (analysis_logic_name == 'repeatdetector') {
+            subcommand = 'red'
+        } else if (analysis_logic_name == 'repeatmask_repbase') {
+            subcommand = 'repeatmasker repbase'
+        } else if (analysis_logic_name == 'repeatmask_customlib') {
+            subcommand = 'repeatmasker custom'
+            if (repeatmasker_consensus_lib == null || repeatmasker_consensus_lib.name == 'NO_FILE') {
+                throw new IllegalArgumentException(
+                    "RepeatMasker consensus library is required for analysis logic name '${analysis_logic_name}'"
+                )
             }
-            if (analysis_logic_name == 'trf') {
-                subcommand = 'trf'
-            } else if (analysis_logic_name == 'repeatdetector') {
-                subcommand = 'red'
-            } else if (analysis_logic_name == 'repeatmask_repbase') {
-                subcommand = 'repeatmasker repbase'
-            } else if (analysis_logic_name == 'repeatmask_customlib') {
-                subcommand = 'repeatmasker custom'
-            } else if (analysis_logic_name == 'trnascan') {
-                subcommand = 'trnascan'
-            } else {
-                throw new IllegalArgumentException("Unsupported analysis logic name '${analysis_logic_name}'")
-            }
+            repeatmasker_consensus_lib_arg = "--consensus-lib ${repeatmasker_consensus_lib}"
+        } else if (analysis_logic_name == 'trnascan') {
+            subcommand = 'trnascan'
+        } else {
+            throw new IllegalArgumentException("Unsupported analysis logic name '${analysis_logic_name}'")
         }
 
         def optional_args = [
