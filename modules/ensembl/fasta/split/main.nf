@@ -20,7 +20,7 @@ process FASTA_SPLIT {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container "docker.io/ensemblorg/ensembl-genomio:v1.9.0"
+    container "docker.io/ensemblorg/ensembl-genomio:v1.9.1"
 
     input:
         record(meta: Map, fasta: Path, longest_seq_bp: Long)

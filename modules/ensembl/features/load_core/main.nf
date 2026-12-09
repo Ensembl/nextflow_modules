@@ -20,7 +20,7 @@ process FEATURES_LOAD_CORE {
     label 'process_single'
     maxForks 1
     conda "${moduleDir}/environment.yml"
-    container 'docker.io/ensemblorg/ensembl-genomio:v1.9.0'
+    container 'docker.io/ensemblorg/ensembl-genomio:v1.9.1'
 
     secret 'CORE_DB_PASSWORD'
     secret 'PROD_DB_PASSWORD'
