@@ -33,7 +33,7 @@ process FEATURES_CONVERT_TO_JSON {
     label 'process_single'
 
     conda "${moduleDir}/environment.yml"
-    container 'docker.io/ensemblorg/ensembl-genomio:v1.9.0'
+    container 'docker.io/ensemblorg/ensembl-genomio:v1.9.1'
 
     secret 'PROD_DB_PASSWORD'
 
